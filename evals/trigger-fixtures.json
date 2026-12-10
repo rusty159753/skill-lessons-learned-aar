@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "lessons-learned-aar",
+  "updated": "2026-12-10",
+  "structural_requirements": {
+    "frontmatter_required_keys": [
+      "name",
+      "description",
+      "license",
+      "compatibility"
+    ],
+    "forbidden_platform_keys": [
+      "disable-model-invocation",
+      "user-invocable",
+      "context",
+      "allowed-tools"
+    ],
+    "single_line_description_within_lines": 30,
+    "max_description_chars": 1024,
+    "min_total_lines": 150,
+    "max_total_lines": 250,
+    "max_body_words": 500,
+    "one_level_links_required": true,
+    "toc_required_above_lines": 100,
+    "zero_em_en_dashes": true,
+    "zero_personal_data": true,
+    "required_eval_categories": [
+      "structural",
+      "negative-boundary"
+    ]
+  },
+  "fixtures": [
+    {
+      "id": "TRIG-POS-01",
+      "category": "positive-trigger",
+      "workflow_mode": "Mode 1: Retrieve",
+      "should_trigger": true,
+      "prompt": "We are starting Release v1.2 CSV validation. Check LESSONSLEARNED.md for any prior verification lessons before writing tests.",
+      "expected_reason": "Matches pre-work retrieval of prior project lessons before starting a repeat task."
+    },
+    {
+      "id": "TRIG-POS-02",
+      "category": "positive-trigger",
+      "workflow_mode": "Mode 2: Capture",
+      "should_trigger": true,
+      "prompt": "We finished Phase 2 and fixed a recurring UTF-8 BOM bug. Capture this milestone lesson in our lessons ledger without duplicating existing entries.",
+      "expected_reason": "Matches milestone and failure lesson capture with deduplication."
+    },
+    {
+      "id": "TRIG-POS-03",
+      "category": "positive-trigger",
+      "workflow_mode": "Mode 3: Closeout AAR",
+      "should_trigger": true,
+      "prompt": "The v1.0 invoice CLI project is complete. Write an evidence-based closeout After Action Review and retrospective from our project logs.",
+      "expected_reason": "Matches closeout After Action Review (AAR) and retrospective synthesis."
+    },
+    {
+      "id": "TRIG-POS-04",
+      "category": "positive-trigger",
+      "workflow_mode": "Mode 4: Promote",
+      "should_trigger": true,
+      "prompt": "Lesson LL-004 solved a UTF-8 encoding bug across two projects. Evaluate whether to promote this rule into our shared cross-project archive.",
+      "expected_reason": "Matches cross-project promotion gating and sanitization."
+    },
+    {
+      "id": "TRIG-POS-05",
+      "category": "positive-trigger",
+      "workflow_mode": "Mode 2: Capture",
+      "should_trigger": true,
+      "prompt": "The verifier failed our build twice because relative links broke. Record this workflow friction lesson before we continue.",
+      "expected_reason": "Matches hitting a defect or workflow friction during a project."
+    },
+    {
+      "id": "TRIG-NEG-01",
+      "category": "negative-boundary",
+      "workflow_mode": "none",
+      "should_trigger": false,
+      "prompt": "Fix the off-by-one bug on line 42 of src/pagination.py and re-run pytest.",
+      "expected_reason": "Single-line bug fix is explicitly excluded by negative triggers."
+    },
+    {
+      "id": "TRIG-NEG-02",
+      "category": "negative-boundary",
+      "workflow_mode": "none",
+      "should_trigger": false,
+      "prompt": "Stage the modified files and write a conventional git commit message for this change.",
+      "expected_reason": "Git commit message generation is explicitly excluded by negative triggers."
+    },
+    {
+      "id": "TRIG-NEG-03",
+      "category": "negative-boundary",
+      "workflow_mode": "none",
+      "should_trigger": false,
+      "prompt": "Production API latency spiked to 8 seconds and database connections are timing out right now. Help triage the live outage.",
+      "expected_reason": "Live production incident triage is explicitly excluded by negative triggers."
+    },
+    {
+      "id": "TRIG-NEG-04",
+      "category": "negative-boundary",
+      "workflow_mode": "none",
+      "should_trigger": false,
+      "prompt": "Review this pull request diff for thread safety, naming clarity, and missing unit tests.",
+      "expected_reason": "General code review is explicitly excluded by negative triggers."
+    }
+  ]
+}
